@@ -1,42 +1,53 @@
-# 2026 Selection 3
+# Matrix Accelerator Simulator
 
-Mini NPU 교육용 시뮬레이터 과제입니다. 실제 NPU 하드웨어를 재현하기보다는, 패턴과 필터의 원소별 곱셈 및 누산 과정을 통해 AI 가속기가 다루는 기본 계산을 설명하는 콘솔 프로그램입니다.
+A Python and HTML learning project for explaining multiply-accumulate workloads and the execution differences between CPU, GPU, and NPU-style accelerators.
 
-## Structure
+The console simulator compares matrix-like patterns and filters through MAC scoring, while the visual page explains why data movement, parallelism, and memory locality matter for AI workloads.
 
-```text
-2026-selection-3/
-├── benchmark_mac.py
-├── cpu-gpu-npu-journey.html
-├── data.json
-├── main.py
-└── videos/
-```
+## Components
 
-## Contents
-
-| Path | Summary |
+| Path | Purpose |
 | --- | --- |
-| `main.py` | 3x3 패턴 입력, JSON 분석, 성능 측정 실행 |
-| `data.json` | 일괄 분석용 패턴 데이터 |
-| `benchmark_mac.py` | MAC 연산 벤치마크 보조 스크립트 |
-| `cpu-gpu-npu-journey.html` | CPU/GPU/NPU 설명용 시각 자료 |
-| `videos/` | 발표 또는 설명용 영상 및 GIF 자료 |
+| `main.py` | Console simulator for user input, JSON analysis, and benchmark modes |
+| `data.json` | Batch input for pattern analysis |
+| `benchmark_mac.py` | Standalone MAC benchmark helper |
+| `cpu-gpu-npu-journey.html` | Visual explanation of CPU, GPU, and NPU execution models |
+| `videos/` | Generated GIFs and supporting visual assets |
 
 ## Run
 
+Console simulator:
+
 ```bash
-cd 2026-selection-3
 python3 main.py
 ```
 
-벤치마크만 확인하려면 다음을 실행합니다.
+Benchmark helper:
 
 ```bash
 python3 benchmark_mac.py
 ```
 
-## Notes
+Open the visual explanation:
 
-- 프로그램 내부 라벨은 `Cross`와 `X`로 정규화합니다.
-- 성능 수치는 교육용 비교 지표이며 실제 NPU 성능을 직접 모델링하지 않습니다.
+```bash
+python3 -m http.server 5500
+```
+
+Then visit `http://localhost:5500/cpu-gpu-npu-journey.html`.
+
+## What It Demonstrates
+
+- Element-wise multiplication and accumulation
+- Label normalization for pattern comparison
+- Batch analysis from JSON input
+- 2D matrix traversal versus flattened 1D traversal
+- Timing comparison for different MAC implementations
+- Visual explanation of CPU/GPU/NPU tradeoffs
+
+## Design Notes
+
+- The performance numbers are educational comparison points, not hardware claims.
+- The simulator keeps parsing, validation, scoring, and reporting paths explicit.
+- The visualization frames acceleration as a data-flow problem, not just a raw operation-count problem.
+- Benchmark paths make the cost of data layout visible in a small, reproducible way.
